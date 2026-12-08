@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pyrefly_cache/
+.idea/
+.DS_Store
+/server/accounts.*

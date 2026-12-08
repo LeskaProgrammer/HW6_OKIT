@@ -1,0 +1,28 @@
+from javaobj import JavaClass
+
+from ru.hse.IAuthorizationSource import IAuthorizationSource
+from ru.hse.OperationResponse import OperationResponse
+from ru.hse.client.ApiClient import ApiClient
+from ru.hse.client.Client import Client
+
+# Публичные методы вызываются клиентами и регрессионными тестами.
+IAuthorizationSource.ping
+ApiClient.ping
+Client.get_account_manager
+
+# Публичные предопределенные ответы сохраняют API исходного проекта.
+OperationResponse.ACCOUNT_MANAGER_RESPONSE
+OperationResponse.NO_USER_INCORRECT_PASSWORD_RESPONSE
+OperationResponse.UNDEFINED_ERROR_RESPONSE
+OperationResponse.INCORRECT_SESSION_RESPONSE
+OperationResponse.SUCCEED_RESPONSE
+OperationResponse.NO_MONEY_RESPONSE
+OperationResponse.ENCODING_ERROR_RESPONSE
+OperationResponse.ALREADY_INITIATED_RESPONSE
+OperationResponse.NULL_ARGUMENT_EXCEPTION
+
+# Эти атрибуты читает JavaObjectMarshaller внутри библиотеки javaobj.
+JavaClass.serialVersionUID
+JavaClass.flags
+JavaClass.fields_names
+JavaClass.fields_types
