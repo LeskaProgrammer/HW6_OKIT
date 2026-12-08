@@ -107,15 +107,16 @@ def test_http_errors_become_operation_responses(error, code):
 
 def test_ping_uses_one_argument_for_untrusted_host():
     host = "localhost; echo unexpected"
+    executable = "/test-tools/ping"
     with (
-        patch("ru.hse.client.ApiClient.shutil.which", return_value="/sbin/ping"),
+        patch("ru.hse.client.ApiClient.shutil.which", return_value=executable),
         patch("ru.hse.client.ApiClient.subprocess.run") as run,
     ):
         run.return_value = SimpleNamespace(returncode=0)
 
         assert ApiClient("http://localhost:7000").ping(host, 1)
         run.assert_called_once_with(
-            ["/sbin/ping", "-c", "1", host], timeout=10, check=False
+            [executable, "-c", "1", host], timeout=10, check=False
         )
 
 
